@@ -29,25 +29,34 @@ Assim, cada pessoa encontra recomendações de quem tem a pele parecida com a su
 
 ## 🔎 Filtros
 
-- Nacionalidade da marca
-- Marca
-- Cor do produto
-- Tom de pele de quem fez a resenha
-- Tipo de pele: oleosa, acneica, seca, mista ou sensível
+Alguns exemplos dos filtros disponíveis:
+
+- **Nacionalidade da marca:** Coreia, EUA, Brasil, Japão, França, China...
+- **Marca** e **cor do produto**
+- **Tom e subtom de pele** de quem fez a resenha (quente, frio ou neutro)
+- **Tipo de pele:** oleosa, acneica, seca, mista, sensível, madura, desidratada...
+- **Tipo de maquiagem:** pele, olhos, boca, sobrancelha
+- **Estilo:** natural, dia a dia, glam, festa, noiva...
+
+> As opções de cada filtro ficam guardadas no banco de dados, então novas categorias podem ser adicionadas sem alterar o código.
+
+## 🤖 Assistente com IA
+
+Para quem não quer procurar sozinha, o site terá um assistente que faz algumas perguntas:
+
+- Qual o seu tom e subtom de pele?
+- Qual o seu tipo de pele?
+- Que tipo de maquiagem você quer ver?
+
+Com as respostas, ele busca no banco de dados do site e recomenda **influenciadoras** e **marcas** que combinam com o seu perfil.
 
 ## 🗺️ Planejamento
 
 - [ ] **Versão 1:** marcas, produtos, resenhas e filtros
 - [ ] **Versão 2:** login, perfis e selo de verificado pela marca
 - [ ] **Versão 3:** vídeos e blog
+- [ ] **Versão 4:** assistente com IA que recomenda influenciadoras e marcas
 
-## 🛠️ Tecnologias
-
-| Parte | Tecnologia |
-|---|---|
-| Front-end | React |
-| Back-end | Java com Spring Boot |
-| Banco de dados | MySQL |
 
 ## 📁 Estrutura do repositório
 
@@ -65,12 +74,12 @@ beauty-secrets/
 | Cotton Candy | `#FFD7E7` |
 | Lemon Soda | `#FFFDE9` |
 
+Símbolo: chave com coração e laço, desenhada pela Julia. Estilo rococó e aesthetic.
+
 ## 🚧 Status
 
 Projeto em desenvolvimento.
 
 ## 👩‍💻 Autora
 
-Feito com 💕 por **Julia Valente D'Alessandro**, estudante de Engenharia da Computação no IBMEC.
-
-[GitHub](https://github.com/JuliaValente-06) · [LinkedIn](https://www.linkedin.com/in/julia-valente-39361137a/)
+Feito por **Julia Valente D'Alessandro**, estudante de Engenharia da Computação no IBMEC.
