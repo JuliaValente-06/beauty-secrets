@@ -23,6 +23,14 @@ public class Produto {
         return nome;
     }
 
+    public void setNome(String novoNome){
+        if (novoNome.isEmpty()) {
+            System.out.println("O nome do produto não pode ser vazio.");
+        } else {
+            this.nome = novoNome;
+        }
+    }
+
     public double getPreco() {
         return preco;
     }
@@ -41,12 +49,36 @@ public class Produto {
         return categoria;
     }
 
+    public void setCategoria(String novaCategoria) {
+        if (novaCategoria == null || novaCategoria.isBlank()) {
+            System.out.println("A categoria do produto não pode ser vazia.");
+        } else {
+            this.categoria = novaCategoria;
+        }
+    }
+
     public String getCor() {
         return cor;
     }
 
+    public void setCor(String novaCor) {
+        if (novaCor == null || novaCor.isBlank()) {
+            System.out.println("A cor do produto não pode ser vazia.");
+        } else {
+            this.cor = novaCor;
+        }
+    }
+
     public YearMonth getValidade() {
         return validade;
+    }
+
+    public void setValidade(YearMonth novaValidade) {
+        if (novaValidade == null || novaValidade.isBefore(YearMonth.now())) {
+            System.out.println("A validade do produto não pode ser no passado.");
+        } else {
+            this.validade = novaValidade;
+        }
     }
 
     public static int getTotalProdutos() {
