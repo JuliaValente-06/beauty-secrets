@@ -1,43 +1,43 @@
-import java.time.YearMonth;
+
 
 public class Produto {
     private String nome;
-    private double preco;
+    private double precoSugerido;
     private String marca;
-    private String categoria;
+    private Categoria categoria;
+    private Subcategoria subcategoria;
     private String cor;
-    private YearMonth validade;
     private static int totalProdutos = 0;
 
-    public Produto(String nome, double preco, String marca, String categoria, String cor, YearMonth validade) {
-        this.nome = nome;
-        this.preco = preco;
-        this.marca = marca;
-        this.categoria = categoria;
-        this.cor = cor;
-        this.validade = validade;
-        totalProdutos++;
-    }
+   public Produto(String nome, double precoSugerido, String marca, Categoria categoria, Subcategoria subcategoria, String cor) {
+    setNome(nome);
+    setPrecoSugerido(precoSugerido);
+    this.marca = marca;
+    setCategoria(categoria);
+    setSubcategoria(subcategoria);
+    setCor(cor);
+    totalProdutos++;
+}
 
     public String getNome() {
         return nome;
     }
 
     public void setNome(String novoNome){
-        if (novoNome.isEmpty()) {
+        if (novoNome == null || novoNome.isBlank()) {
             System.out.println("O nome do produto não pode ser vazio.");
         } else {
             this.nome = novoNome;
         }
     }
 
-    public double getPreco() {
-        return preco;
+    public double getPrecoSugerido() {
+        return precoSugerido;
     }
 
-    public void setPreco(double novoPreco) {
+    public void setPrecoSugerido(double novoPreco) {
         if (novoPreco > 0) {
-            this.preco = novoPreco;
+            this.precoSugerido = novoPreco;
         }
     }
 
@@ -45,15 +45,27 @@ public class Produto {
         return marca;
     }
 
-    public String getCategoria() {
+    public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String novaCategoria) {
-        if (novaCategoria == null || novaCategoria.isBlank()) {
+    public void setCategoria(Categoria novaCategoria) {
+        if (novaCategoria == null) {
             System.out.println("A categoria do produto não pode ser vazia.");
         } else {
             this.categoria = novaCategoria;
+        }
+    }
+
+    public Subcategoria getSubcategoria() {
+        return subcategoria;
+    }   
+
+    public void setSubcategoria(Subcategoria novaSubcategoria) {
+        if (novaSubcategoria == null) {
+            System.out.println("A subcategoria do produto não pode ser vazia.");
+        } else {
+            this.subcategoria = novaSubcategoria;
         }
     }
 
@@ -69,20 +81,20 @@ public class Produto {
         }
     }
 
-    public YearMonth getValidade() {
-        return validade;
-    }
-
-    public void setValidade(YearMonth novaValidade) {
-        if (novaValidade == null || novaValidade.isBefore(YearMonth.now())) {
-            System.out.println("A validade do produto não pode ser no passado.");
-        } else {
-            this.validade = novaValidade;
-        }
-    }
-
     public static int getTotalProdutos() {
         return totalProdutos;
+    }
+
+
+    public String toString() {
+        return "Produto{" +
+                "nome='" + nome + '\'' +
+                ", precoSugerido=" + precoSugerido +
+                ", marca='" + marca + '\'' +
+                ", categoria=" + categoria +
+                ", subcategoria=" + subcategoria +
+                ", cor='" + cor + '\'' +
+                '}';
     }
 
 }
