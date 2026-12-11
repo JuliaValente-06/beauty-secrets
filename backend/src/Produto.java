@@ -1,29 +1,34 @@
-
-
 public class Produto {
     private String nome;
     private double precoSugerido;
-    private String marca;
+    private Marca marca;
     private Categoria categoria;
     private Subcategoria subcategoria;
     private String cor;
+    private Acabamento acabamento;
+    private Textura textura;
+    private Cobertura cobertura;
     private static int totalProdutos = 0;
 
-   public Produto(String nome, double precoSugerido, String marca, Categoria categoria, Subcategoria subcategoria, String cor) {
-    setNome(nome);
-    setPrecoSugerido(precoSugerido);
-    this.marca = marca;
-    setCategoria(categoria);
-    setSubcategoria(subcategoria);
-    setCor(cor);
-    totalProdutos++;
-}
+    public Produto(String nome, double precoSugerido, Marca marca, Categoria categoria, Subcategoria subcategoria,
+            String cor, Acabamento acabamento, Textura textura, Cobertura cobertura) {
+        setNome(nome);
+        setPrecoSugerido(precoSugerido);
+        setMarca(marca);
+        setCategoria(categoria);
+        setSubcategoria(subcategoria);
+        setCor(cor);
+        setAcabamento(acabamento);
+        setTextura(textura);
+        setCobertura(cobertura);
+        totalProdutos++;
+    }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String novoNome){
+    public void setNome(String novoNome) {
         if (novoNome == null || novoNome.isBlank()) {
             System.out.println("O nome do produto não pode ser vazio.");
         } else {
@@ -41,8 +46,16 @@ public class Produto {
         }
     }
 
-    public String getMarca() {
+    public Marca getMarca() {
         return marca;
+    }
+
+    public void setMarca(Marca novaMarca) {
+        if (novaMarca == null) {
+            System.out.println("A marca do produto não pode ser vazia.");
+        } else {
+            this.marca = novaMarca;
+        }
     }
 
     public Categoria getCategoria() {
@@ -59,7 +72,7 @@ public class Produto {
 
     public Subcategoria getSubcategoria() {
         return subcategoria;
-    }   
+    }
 
     public void setSubcategoria(Subcategoria novaSubcategoria) {
         if (novaSubcategoria == null) {
@@ -81,11 +94,47 @@ public class Produto {
         }
     }
 
+    public Acabamento getAcabamento() {
+        return acabamento;
+    }
+
+    public void setAcabamento(Acabamento novoAcabamento) {
+        if (novoAcabamento == null) {
+            System.out.println("O acabamento do produto não pode ser vazio.");
+        } else {
+            this.acabamento = novoAcabamento;
+        }
+    }
+
+    public Textura getTextura() {
+        return textura;
+    }
+
+    public void setTextura(Textura novaTextura) {
+        if (novaTextura == null) {
+            System.out.println("A textura do produto não pode ser vazia.");
+        } else {
+            this.textura = novaTextura;
+        }
+    }
+
+    public Cobertura getCobertura() {
+        return cobertura;
+    }
+
+    public void setCobertura(Cobertura novaCobertura) {
+        if (novaCobertura == null) {
+            System.out.println("A cobertura do produto não pode ser vazia.");
+        } else {
+            this.cobertura = novaCobertura;
+        }
+    }
+
     public static int getTotalProdutos() {
         return totalProdutos;
     }
 
-
+    @Override
     public String toString() {
         return "Produto{" +
                 "nome='" + nome + '\'' +
@@ -94,7 +143,9 @@ public class Produto {
                 ", categoria=" + categoria +
                 ", subcategoria=" + subcategoria +
                 ", cor='" + cor + '\'' +
+                ", acabamento=" + acabamento +
+                ", textura=" + textura +
+                ", cobertura=" + cobertura +
                 '}';
     }
-
 }
