@@ -12,11 +12,33 @@ public class Main {
                 "Champagne", Acabamento.CINTILANTE, Textura.EM_PO, Cobertura.ALTA);
         Produto produto3 = new Produto("null", 0, null, null, null, null, null, null, null);
 
+
+        Usuario usuario1 = new Usuario("Julia Valente", "juvalente@gmail.com", TomDePele.MST_03, Subtom.FRIO, TipoPele.NORMAL);
+        Usuario usuario2 = new Usuario("bruna macedo", null , TomDePele.MST_01, Subtom.FRIO, TipoPele.MISTA);
+        Usuario usuario3 = new Usuario("Catarina carvalho", "catcarvalho", TomDePele.MST_02, Subtom.FRIO, TipoPele.NORMAL);
+
+        Influenciadora influenciadora1 = new Influenciadora("Larissa gomes", "Larigomes07@gmail.com", TomDePele.MST_01, Subtom.FRIO, TipoPele.NORMAL, oceane);
+
+
         System.out.println(produto1);
         System.out.println(produto2);
         System.out.println(produto3);
-
         System.out.println("Total de produtos criados: " + Produto.getTotalProdutos());
+
+        System.out.println();
+
+
+        System.out.println(usuario1);
+        System.out.println(usuario2);
+        System.out.println(usuario3);
+
+        System.out.println("Total de usuários criados: " + Usuario.getTotalUsuarios());
+
+        System.out.println();
+
+        System.out.println(influenciadora1);
+        System.out.println(influenciadora1.getNome());
+        
     }
 
 }
