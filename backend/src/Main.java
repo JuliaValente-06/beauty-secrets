@@ -19,6 +19,9 @@ public class Main {
 
         Influenciadora influenciadora1 = new Influenciadora("Larissa gomes", Genero.OUTRO, "Larigomes07@gmail.com", TomDePele.MST_01, Subtom.FRIO, TipoPele.NORMAL, oceane);
 
+        Resenha resenha1 = new Resenha(influenciadora1, produto1, 5, "Amei esse blush!");
+        Resenha resenha2 = new Resenha(influenciadora1, produto2, 4, "Iluminador maravilhoso!");
+        Resenha resenha3 = new Resenha(influenciadora1, produto3, 7, "Produto ok, nada demais.");
 
         System.out.println(produto1);
         System.out.println(produto2);
@@ -43,6 +46,11 @@ public class Main {
         System.out.println(usuario1.apresentar());
         System.out.println();
         System.out.println(influenciadora1.apresentar());
+
+        System.out.println();
+        System.out.println(resenha1);   
+        System.out.println(resenha2);
+        System.out.println(resenha3);   
 
     }
 
