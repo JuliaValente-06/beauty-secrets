@@ -13,11 +13,11 @@ public class Main {
         Produto produto3 = new Produto("null", 0, null, null, null, null, null, null, null);
 
 
-        Usuario usuario1 = new Usuario("Julia Valente", "juvalente@gmail.com", TomDePele.MST_03, Subtom.FRIO, TipoPele.NORMAL);
-        Usuario usuario2 = new Usuario("bruna macedo", null , TomDePele.MST_01, Subtom.FRIO, TipoPele.MISTA);
-        Usuario usuario3 = new Usuario("Catarina carvalho", "catcarvalho", TomDePele.MST_02, Subtom.FRIO, TipoPele.NORMAL);
+        Usuario usuario1 = new Usuario("Julia Valente", Genero.FEMININO, "juvalente@gmail.com", TomDePele.MST_03, Subtom.FRIO, TipoPele.NORMAL);
+        Usuario usuario2 = new Usuario("bruna macedo", Genero.FEMININO, null , TomDePele.MST_01, Subtom.FRIO, TipoPele.MISTA);
+        Usuario usuario3 = new Usuario("Catarina carvalho", Genero.FEMININO, "catcarvalho", TomDePele.MST_02, Subtom.FRIO, TipoPele.NORMAL);
 
-        Influenciadora influenciadora1 = new Influenciadora("Larissa gomes", "Larigomes07@gmail.com", TomDePele.MST_01, Subtom.FRIO, TipoPele.NORMAL, oceane);
+        Influenciadora influenciadora1 = new Influenciadora("Larissa gomes", Genero.OUTRO, "Larigomes07@gmail.com", TomDePele.MST_01, Subtom.FRIO, TipoPele.NORMAL, oceane);
 
 
         System.out.println(produto1);
@@ -38,7 +38,12 @@ public class Main {
 
         System.out.println(influenciadora1);
         System.out.println(influenciadora1.getNome());
-        
+
+        System.out.println();
+        System.out.println(usuario1.apresentar());
+        System.out.println();
+        System.out.println(influenciadora1.apresentar());
+
     }
 
 }

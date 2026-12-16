@@ -1,8 +1,9 @@
 public class Influenciadora extends Usuario {
     private Marca marcaParceira;
 
-    public Influenciadora(String nome, String email, TomDePele tomDePele, Subtom subtom, TipoPele tipoPele, Marca marcaParceira) {
-        super(nome, email, tomDePele, subtom, tipoPele);
+    public Influenciadora(String nome, Genero genero, String email, TomDePele tomDePele, Subtom subtom,
+            TipoPele tipoPele, Marca marcaParceira) {
+        super(nome, genero, email, tomDePele, subtom, tipoPele);
         setMarcaParceira(marcaParceira);
     }
 
@@ -19,6 +20,17 @@ public class Influenciadora extends Usuario {
     }
 
     @Override
+    public String apresentar() {
+        if(getGenero() == Genero.FEMININO){
+            return super.apresentar() + "\nVerificada por " + getMarcaParceira().getNome();
+        }else if (getGenero() == Genero.MASCULINO){
+            return super.apresentar() + "\nVerificado por " + getMarcaParceira().getNome();
+        }else{
+            return super.apresentar() + "\nVerificade por " + getMarcaParceira().getNome();
+        }
+    }
+
+    @Override
     public String toString() {
         return "Influenciadora{" +
                 "nome='" + getNome() + '\'' +
@@ -31,4 +43,3 @@ public class Influenciadora extends Usuario {
 
     }
 }
-

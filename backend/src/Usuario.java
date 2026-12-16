@@ -1,13 +1,15 @@
 public class Usuario {
     private String nome;
+    private Genero genero;
     private String email;
     private TomDePele tomDePele;
     private Subtom subtom;
     private TipoPele tipoPele;
     private static int totalUsuarios = 0;   
 
-    public Usuario(String nome, String email, TomDePele tomDePele, Subtom subtom, TipoPele tipoPele) {
+    public Usuario(String nome, Genero genero, String email, TomDePele tomDePele, Subtom subtom, TipoPele tipoPele) {
         setNome(nome);
+        setGenero(genero);
         setEmail(email);
         setTomDePele(tomDePele);
         setSubtom(subtom);
@@ -24,6 +26,19 @@ public class Usuario {
             System.out.println("O nome do usuário não pode ser vazio.");
         } else {
             this.nome = novoNome;
+        }
+    }
+
+    public Genero getGenero() {
+        return genero;
+    }   
+
+
+    public void setGenero(Genero genero) {
+        if (genero == null) {
+            System.out.println("O gênero do usuário não pode ser vazio.");
+        } else {
+            this.genero = genero;
         }
     }
 
@@ -84,6 +99,14 @@ public class Usuario {
     }
 
 
+
+    public String apresentar(){
+        return "Informações de " + getNome() + "\n" + 
+               "Tom de pele: " + getTomDePele().getDescricao() + "\n" +
+                "Subtom: " + getSubtom() + "\n" +
+                "Tipo de pele: " + getTipoPele() + "\n"
+            ;
+    }
 
     @Override
     public String toString() {
